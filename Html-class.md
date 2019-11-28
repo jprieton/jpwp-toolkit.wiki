@@ -203,7 +203,7 @@ The HTML tag, this parameter allows some shorthands, similar to basic css select
 The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
 
 **$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#) method for more details.
+The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
 
 **return** _(string)_ <br>
 The generated HTML tag
@@ -223,53 +223,45 @@ The code above will generate the following HTML:
 Generates an img tag. Note that it is not the intention of this method to replace WordPress functions such as `get_post_thumbnail()` or `wp_get_attachment_image()`.
 
 ```php
-<?php
 Html::img( $src, $attributes = [] );
-?>
 ```
 **$src** _(string)_ <br>
 The `$src` parameter allow a url or `data:image`, however in this parameter you can add filters to allows use of shorthands, please refer to `pixel`, `not_available` or `placeholder` shorthand documentation for more information.
 
 **$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#) method for more details.
+The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
 
 **return** _(string)_ <br>
 The generated HTML tag
 
 #### Example
 ```php
-<?php
-echo Html::img( 'http://path.to/image.jpg', [ 'class' => 'img-fluid' ] );
-?>
+echo Html::img( 'http://path/to/image.jpg', [ 'class' => 'img-fluid' ] );
 ```
 The code above will generate the following HTML:
 
 ```html
-<img src="http://path.to/image.jpg" class="img-fluid" />
+<img src="http://path/to/image.jpg" class="img-fluid" />
 ```
 
 ## open()
 Generates an open HTML tag.
 
 ```php
-<?php
 Html::open( $tag, $attributes = [] );
-?>
 ```
 **$tag** _(string)_ <br>
 Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
 
 **$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#) method for more details.
+The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
 
 **return** _(string)_ <br>
 The generated open HTML tag.
 
 #### Example
 ```php
-<?php
 echo Html::open( 'p', ['class' => 'text-justify'] );
-?>
 ```
 The code above will generate the following HTML:
 
@@ -281,9 +273,7 @@ The code above will generate the following HTML:
 Generates a close HTML tag.
 
 ```php
-<?php
 Html::close( $tag );
-?>
 ```
 **$tag** _(string)_ <br>
 Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
@@ -293,9 +283,7 @@ The generated close HTML tag.
 
 #### Example
 ```php
-<?php
 echo Html::close( 'p' );
-?>
 ```
 The code above will generate the following HTML:
 
@@ -306,9 +294,7 @@ The code above will generate the following HTML:
 ## Magic Methods
 Allows to you use a tag name as method aliases of `HTML::tag()`
 ```php
-<?php
 Html::{$tag}($content = '', $attributes = []);
-?>
 ```
 
 **$tag** _(string)_ <br>
@@ -318,19 +304,17 @@ Required. The HTML tag, this parameter allows some shorthands, similar to basic 
 The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
 
 **$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#) method for more details.
+The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
 
 **return** _(string)_ <br>
 The generated HTML tag
 
 #### Example
 ```php
-<?php
 // Using tag() method
 echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
 // Using magic method
 echo Html::p( 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
-?>
 ```
 Both codes above will generate the following HTML:
 
@@ -342,9 +326,7 @@ Both codes above will generate the following HTML:
 Parse the query string or associative array to convert to html attributes
 
 ```php
-<?php
 Html::parse_attributes( $attributes = [] );
-?>
 ```
 **$attrbutes** _(string|array)_ <br>
 The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/).
@@ -354,7 +336,6 @@ The generated attributes for HTML tag
 
 #### Example
 ```php
-<?php
 $attributes = [
     // defined, will be generated as pair key/value
     'attribute_defined' => 'value',
@@ -371,7 +352,6 @@ $attributes = [
 ];
 
 echo Html::parse_attributes( $attributes );
-?>
 ```
 The code above will generate the following string:
 
@@ -381,7 +361,6 @@ attribute_defined="value" attribute_empty="" attribute_null attribute_true only_
 Note that the attribute with value `false` is omitted, when the value is `true`, `null` or don't have a name, then is rendered as [boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes). A practical example for this behavior like the following:
 
 ```php
-<?php
 $attributes = [
     'class'    => 'form-control',
     'type'     => 'text',
@@ -392,7 +371,6 @@ $attributes = [
 ];
 
 echo Html::tag( 'input', '', $attributes );
-?>
 ```
 The code above will generate the following string:
 
