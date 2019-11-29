@@ -1,8 +1,11 @@
 > **Important:** This documentation is still under construction, methods and/or properties may be missing  or not fully documented
 
+<br>
+<br>
+
 The HTML Helper file contains functions that assist in working with HTML, provides a set of static methods for generating commonly used HTML tags
 
-Nearly all of the methods in this class allow setting additional html attributes for the html tags they generate. You can specify, for example, `class`, `style` or `id` for an html element using the `$options` parameter. See the documentation of the `tag()` method for more details.
+Nearly all of the methods in this class allow setting additional attributes for the HTML tags they generate. You can specify, for example, `class`, `style` or `id` for an HTML element using the `$attributes` parameter. See the documentation of the [`tag()`](#tag) method for more details.
 
 > **Note**: If your markup is nearly static, it's better to use HTML directly. There's no need to wrap absolutely everything in Html helper calls.
 
@@ -22,26 +25,6 @@ The code above will generate the following HTML:
 ```html
 <p class="text-justify">Lorem ipsum dolor sit amet</p>
 ```
-
-## Usage
-
-To use this helper you can importing to an fully qualified name or refer with an alias at top of document, [read more](https://www.php.net/manual/en/language.namespaces.importing.php).
-
-In this documentation it is assumed that you are using the recommended statement.
-
-```php
-// Import (Recommended)
-use JPWPToolkit\Helpers\Html;
-echo Html::tag($tag, $content, $attributes);
-
-// Alias (If you want use alongside other Html class)
-use JPWPToolkit\Helpers\Html as MyAlias;
-echo MyAlias::tag($tag, $content, $attributes);
-
-// Fully Qualified Name
-echo JPWPToolkit\Helpers\Html::tag($tag, $content, $attributes);
-```
-
 ## Arbitrary tag
 Build an arbitray HTML tag.
 ```php
@@ -188,10 +171,10 @@ echo Html::mailto('mail@domain.com', 'Write to mail@domain.com');
 Generates a complete HTML tag.
 
 ```php
-Html::tag( $tag, $content = '', $attributes = [] );
+Html::tag( string $tag, string $content = '', array $attributes = [] );
 ```
-**$tag** _(string|boolean|null)_ <br>
-The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is `null` or `false`, the corresponding content will be rendered without any tag.
+**$tag** _(string)_ <br>
+The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is empty, the corresponding content will be rendered without any tag.
 
 **$content** _(string)_ <br>
 The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
@@ -286,7 +269,7 @@ The code above will generate the following HTML:
 ## Magic Methods
 Allows to you use a tag name as method aliases of `HTML::tag()`
 ```php
-Html::{$tag}($content = '', $attributes = []);
+Html::{$tag}(string|null $content = '', string|array $attributes = []);
 ```
 
 **$tag** _(string)_ <br>
@@ -318,7 +301,7 @@ Both codes above will generate the following HTML:
 Parse the query string or associative array to convert to html attributes
 
 ```php
-Html::parse_attributes( array $attributes = [] );
+Html::parse_attributes( string|array $attributes = [] );
 ```
 **$attrbutes** _(string|array)_ <br>
 The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/).
@@ -371,9 +354,9 @@ The code above will generate the following string:
 ```
 Note that, in this example, the `readonly` attribute is not rendered but the `disabled` and `required` does.
 
-## See Aso
+## See Also
 
-* [Form](Form-class.md)
+* [Form](https://github.com/jprieton/jpwp-toolkit/wiki/Form-class)
 
 ## Changelog
 Version | Description
