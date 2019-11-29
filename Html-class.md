@@ -1,8 +1,6 @@
-# Html helper
-
 > **Important:** This documentation is still under construction, methods and/or properties may be missing  or not fully documented
 
-The Html class provides a set of static methods for generating commonly used HTML tags
+The HTML Helper file contains functions that assist in working with HTML, provides a set of static methods for generating commonly used HTML tags
 
 Nearly all of the methods in this class allow setting additional html attributes for the html tags they generate. You can specify, for example, `class`, `style` or `id` for an html element using the `$options` parameter. See the documentation of the `tag()` method for more details.
 
@@ -12,12 +10,10 @@ Nearly all of the methods in this class allow setting additional html attributes
 
 The code for generating a tag looks like the following:
 ```php
-<?php
 // Load the namespace
 use JPWPToolkit\Helpers\Html;
 
 echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
-?>
 ```
 The first argument is the tag name. The second one is the content to be enclosed between the start and end tags. The third one is an array of HTML attributes. In this array the key is the name of the attribute (such as `class`, `href` or `target`), and the value is its value. You can also use a query string to set the tag attributes.
 
@@ -192,9 +188,7 @@ echo Html::mailto('mail@domain.com', 'Write to mail@domain.com');
 Generates a complete HTML tag.
 
 ```php
-<?php
 Html::tag( $tag, $content = '', $attributes = [] );
-?>
 ```
 **$tag** _(string|boolean|null)_ <br>
 The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is `null` or `false`, the corresponding content will be rendered without any tag.
@@ -210,9 +204,7 @@ The generated HTML tag
 
 #### Example
 ```php
-<?php
 echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
-?>
 ```
 The code above will generate the following HTML:
 
@@ -223,7 +215,7 @@ The code above will generate the following HTML:
 Generates an img tag. Note that it is not the intention of this method to replace WordPress functions such as `get_post_thumbnail()` or `wp_get_attachment_image()`.
 
 ```php
-Html::img( $src, $attributes = [] );
+Html::img( string $src, array|string $attributes = [] );
 ```
 **$src** _(string)_ <br>
 The `$src` parameter allow a url or `data:image`, however in this parameter you can add filters to allows use of shorthands, please refer to `pixel`, `not_available` or `placeholder` shorthand documentation for more information.
@@ -248,7 +240,7 @@ The code above will generate the following HTML:
 Generates an open HTML tag.
 
 ```php
-Html::open( $tag, $attributes = [] );
+Html::open( string $tag, array|string $attributes = [] );
 ```
 **$tag** _(string)_ <br>
 Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
@@ -273,7 +265,7 @@ The code above will generate the following HTML:
 Generates a close HTML tag.
 
 ```php
-Html::close( $tag );
+Html::close( string $tag );
 ```
 **$tag** _(string)_ <br>
 Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
@@ -326,7 +318,7 @@ Both codes above will generate the following HTML:
 Parse the query string or associative array to convert to html attributes
 
 ```php
-Html::parse_attributes( $attributes = [] );
+Html::parse_attributes( array $attributes = [] );
 ```
 **$attrbutes** _(string|array)_ <br>
 The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/).
@@ -379,6 +371,9 @@ The code above will generate the following string:
 ```
 Note that, in this example, the `readonly` attribute is not rendered but the `disabled` and `required` does.
 
+## See Aso
+
+* [Form](Form-class.md)
 
 ## Changelog
 Version | Description
