@@ -1,13 +1,14 @@
 > **Important:** This documentation is still under construction, methods and/or properties may be missing  or not fully documented
 
-<br>
-<br>
 
-The HTML Helper file contains functions that assist in working with HTML, provides a set of static methods for generating commonly used HTML tags
+
+The `Html` class is a helper that provides a set of static methods for generating commonly used HTML tags
 
 Nearly all of the methods in this class allow setting additional attributes for the HTML tags they generate. You can specify, for example, `class`, `style` or `id` for an HTML element using the `$attributes` parameter. See the documentation of the [`tag()`](#tag) method for more details.
 
 > **Note**: If your markup is nearly static, it's better to use HTML directly. There's no need to wrap absolutely everything in Html helper calls.
+
+
 
 ## Generating tags
 
@@ -25,20 +26,208 @@ The code above will generate the following HTML:
 ```html
 <p class="text-justify">Lorem ipsum dolor sit amet</p>
 ```
-## Arbitrary tag
-Build an arbitray HTML tag.
+
+
+
+## Html::tag()
+
+ Generates a complete HTML tag. This method can be used for generate any tag, the following methods are shorthand of this.
+
 ```php
-Html::tag($tag, $content = '', $attributes = []);
+Html::tag( string $tag, string $content = '', array|string $attributes = [] )
 ```
-### Parameters
+**$tag** _(string) (Required)_ <br>
+The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is empty, the corresponding content will be rendered without any tag.
+
+**$content** _(string) (Optional)_ <br>
+The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
+
+**$attrbutes** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+
+**return** _(string)_ <br>
+The generated HTML tag
+
+#### Example
+```php
+echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
+```
+The code above will generate the following HTML:
+
+```html
+<p class="text-justify">Lorem ipsum dolor sit amet</p>
+```
+
+
+
+## Html::img()
+Generates an img tag. Note that it is not the intention of this method to replace WordPress functions such as `get_post_thumbnail()` or `wp_get_attachment_image()`.
+
+```php
+Html::img( string $src, array|string $attributes = [] )
+```
+**$src** _(string) (Required)_ <br>
+The `$src` parameter allow a url or `data:image`, however in this parameter you can add filters to allows use of shorthands, please refer to `pixel`, `not_available` or `placeholder` shorthand documentation for more information.
+
+**$attrbutes** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+
+**return** _(string)_ <br>
+The generated HTML tag
+
+#### Example
+```php
+echo Html::img( 'http://path/to/image.jpg', [ 'class' => 'img-fluid' ] );
+```
+The code above will generate the following HTML:
+
+```html
+<img src="http://path/to/image.jpg" class="img-fluid" />
+```
+
+<br>
+
+
+## Html::ul()
+Generates an unordered list.
+```php
+Html::ul( array $list, array|string $attributes = []);
+```
+**$list** _(array) (Required)_ <br>
+An array with elements to list in ul tag. Nested arrays are allowed.
+
+**$attrbutes** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+
+#### Example
+```php
+$simple_list = [ 'red', 'blue', 'green', 'yellow' ];
+echo Html::ul( $simple_list );
+```
+The code above will generate a simple list:
+
+```html
+<ul>
+   <li>red</li>
+   <li>blue</li>
+   <li>green</li>
+   <li>yellow</li>
+</ul>
+```
+#### Example
+```php
+$nested_list = [
+    'colors'  => [ 'red', 'blue', 'green', 'yellow' ],
+    'numbers' => [ 'one', 'two', 'three', 'four', ]
+];
+echo Html::ol( $nested_list );
+```
+The code above will generate a nested list:
+
+```html
+<ul>
+ <li>colors
+   <ul>
+     <li>red</li>
+     <li>blue</li>
+     <li>green</li>
+     <li>yellow</li>
+   </ul>
+ </li>
+ <li>numbers
+   <ul>
+     <li>one</li>
+     <li>two</li>
+     <li>three</li>
+     <li>four</li>
+   </ul>
+ </li>
+</ul>
+```
+
+<br>
+
+## Html::ol()
+Generates an ordered list. See [Html::ul()]() for more details.
+```php
+Html::ul( array $list, array|string $attributes = []);
+```
+**$list** _(array) (Required)_ <br>
+An array with elements to list in ul tag. Nested arrays are allowed.
+
+**$attrbutes** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+
+<br>
+
+## Html::open()
+Generates an open HTML tag.
+
+```php
+Html::open( string $tag, array|string $attributes = [] );
+```
 **$tag** _(string)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis.
+Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
 
-**$content** _(string)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;Arbitrary content to put inside the tag. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
+**$attrbutes** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
 
-**$attrbutes** _(string|array)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;Parse the HTML attributes to put in label, you can use query string or associative array.
+**return** _(string)_ <br>
+The generated open HTML tag.
+
+#### Example
+```php
+echo Html::open( 'p', ['class' => 'text-justify'] );
+```
+The code above will generate the following HTML:
+
+```html
+<p class="text-justify">
+```
+
+<br>
+
+## Html::close()
+Generates a close HTML tag.
+
+```php
+Html::close( string $tag );
+```
+**$tag** _(string)_ <br>
+Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
+
+**return** _(string)_ <br>
+The generated close HTML tag.
+
+#### Example
+```php
+echo Html::close( 'p' );
+```
+The code above will generate the following HTML:
+
+```html
+</p>
+```
+
+<br>
+
+<br>
+
+
+
+---
+---
+---
+
+
+ * [`Html::mailto()`]()
+ * [`Html::{overload}()`]()
+ * [`Html::parse_attributes()`]()
+ * [`Html::parse_shorthand()`]()
+
+
+
+
 
 ### Examples
 ```php
@@ -79,59 +268,6 @@ echo Html::tag('link', 'Any content', [ 'rel' => 'icon', 'href' => 'favicon.ico'
     // Outputs <link rel="icon" href="favicon.ico" />
 ```
 
-## Lists
-Build an ordered/unordered list.
-```php
-Html::ol($list, $attributes = []);
-Html::ul($list, $attributes = []);
-```
-### Parameters
-**$list** _(array)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;Array with elements to list in ul/ol tag. Nested arrays is allowed, see example.
-
-**$attrbutes** _(string|array)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;Parse the HTML attributes to put in label, you can use query string or associative array.
-
-### Examples
-
-```php
-$simple_list = [ 'red', 'blue', 'green', 'yellow' ];
-echo Html::ul( $simple_list )
-
-    // Outputs
-    // <ul>
-    //   <li>red</li>
-    //   <li>blue</li>
-    //   <li>green</li>
-    //   <li>yellow</li>
-    // </ul>
-
-$nested_list = [
-    'colors'  => [ 'red', 'blue', 'green', 'yellow' ],
-    'numbers' => [ 'one', 'two', 'three', 'four', ]
-];
-echo Html::ol( $nested_list );
-
-    // Outputs
-    // <ol>
-    //   <li>colors
-    //     <ol>
-    //       <li>red</li>
-    //       <li>blue</li>
-    //       <li>green</li>
-    //       <li>yellow</li>
-    //     </ol>
-    //   </li>
-    //   <li>numbers
-    //     <ol>
-    //       <li>one</li>
-    //       <li>two</li>
-    //       <li>three</li>
-    //       <li>four</li>
-    //     </ol>
-    //   </li>
-    // </ol>
-```
 
 ## Mailto
 Builds a mailto link with converted email addresses characters to HTML entities to block spam bots. This function uses the WordPress' function `antispambot()`.
@@ -165,136 +301,6 @@ echo Html::mailto('mail@domain.com', 'mail@domain.com');
 
 echo Html::mailto('mail@domain.com', 'Write to mail@domain.com');
     // Outputs <a href="[ofuscated email]">Write to mail@domain.com</a>
-```
-
-## tag()
-Generates a complete HTML tag.
-
-```php
-Html::tag( string $tag, string $content = '', array $attributes = [] );
-```
-**$tag** _(string)_ <br>
-The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is empty, the corresponding content will be rendered without any tag.
-
-**$content** _(string)_ <br>
-The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
-
-**$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
-
-**return** _(string)_ <br>
-The generated HTML tag
-
-#### Example
-```php
-echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
-```
-The code above will generate the following HTML:
-
-```html
-<p class="text-justify">Lorem ipsum dolor sit amet</p>
-```
-## img()
-Generates an img tag. Note that it is not the intention of this method to replace WordPress functions such as `get_post_thumbnail()` or `wp_get_attachment_image()`.
-
-```php
-Html::img( string $src, array|string $attributes = [] );
-```
-**$src** _(string)_ <br>
-The `$src` parameter allow a url or `data:image`, however in this parameter you can add filters to allows use of shorthands, please refer to `pixel`, `not_available` or `placeholder` shorthand documentation for more information.
-
-**$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
-
-**return** _(string)_ <br>
-The generated HTML tag
-
-#### Example
-```php
-echo Html::img( 'http://path/to/image.jpg', [ 'class' => 'img-fluid' ] );
-```
-The code above will generate the following HTML:
-
-```html
-<img src="http://path/to/image.jpg" class="img-fluid" />
-```
-
-## open()
-Generates an open HTML tag.
-
-```php
-Html::open( string $tag, array|string $attributes = [] );
-```
-**$tag** _(string)_ <br>
-Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
-
-**$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
-
-**return** _(string)_ <br>
-The generated open HTML tag.
-
-#### Example
-```php
-echo Html::open( 'p', ['class' => 'text-justify'] );
-```
-The code above will generate the following HTML:
-
-```html
-<p class="text-justify">
-```
-
-## close()
-Generates a close HTML tag.
-
-```php
-Html::close( string $tag );
-```
-**$tag** _(string)_ <br>
-Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
-
-**return** _(string)_ <br>
-The generated close HTML tag.
-
-#### Example
-```php
-echo Html::close( 'p' );
-```
-The code above will generate the following HTML:
-
-```html
-</p>
-```
-
-## Magic Methods
-Allows to you use a tag name as method aliases of `HTML::tag()`
-```php
-Html::{$tag}(string|null $content = '', string|array $attributes = []);
-```
-
-**$tag** _(string)_ <br>
-Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
-
-**$content** _(string)_ <br>
-The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
-
-**$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
-
-**return** _(string)_ <br>
-The generated HTML tag
-
-#### Example
-```php
-// Using tag() method
-echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
-// Using magic method
-echo Html::p( 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
-```
-Both codes above will generate the following HTML:
-
-```html
-<p class="text-justify">Lorem ipsum dolor sit amet</p>
 ```
 
 ## parse_attributes()
@@ -352,7 +358,39 @@ The code above will generate the following string:
 ```html
 <input class="form-control" type="text" value="" disabled required />
 ```
-Note that, in this example, the `readonly` attribute is not rendered but the `disabled` and `required` does.
+Note that, in this example, the `readonly` attribute is not rendered but the `disabled` and `required` does as boolean attribute.
+
+
+### Overloading methods
+Allows to you use a tag name as method aliases of `HTML::tag()`
+```php
+Html::{$tag}(string|null $content = '', string|array $attributes = []);
+```
+
+**$tag** _(string)_ <br>
+Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
+
+**$content** _(string)_ <br>
+The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
+
+**$attrbutes** _(string|array)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag, you can also use a query string. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
+
+**return** _(string)_ <br>
+The generated HTML tag
+
+##### Example
+```php
+// Using tag() method
+echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
+// Using magic method
+echo Html::p( 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
+```
+Both codes above will generate the following HTML:
+
+```html
+<p class="text-justify">Lorem ipsum dolor sit amet</p>
+```
 
 ## See Also
 
