@@ -1,5 +1,3 @@
-> 
->
 > **Important:** This documentation is still under construction, methods and/or properties may be missing  or not fully documented
 
 <br>
@@ -29,23 +27,23 @@ The code above will generate the following HTML:
 <p class="text-justify">Lorem ipsum dolor sit amet</p>
 ```
 
-
+<br>
 
 ## Html::tag()
 
-Generates a complete HTML tag. Can be used for generate any tag, the following methods are partially a shorthand of this method.
+Generates a complete HTML tag. Can be used for generate any tag, some of the other methods in this class are partially a shorthand of this method.
 
 ```php
 Html::tag( string $tag, string $content = '', array|string $attributes = [] )
 ```
 **`$tag`** _(string) (Required)_ <br>
-The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. See [Html::parse_shorthand()](#htmlparse_shorthand) for more details.
+The HTML tag, this parameter allows some shorthands, similar to basic css selectors syntax. See [Html::parse_shorthand()](#htmlparse_shorthand) for more details.
 
 **`$content`** _(string) (Optional)_ <br>
 The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
 
 **`$attributes`** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](https://github.com/jprieton/jpwp-toolkit/wiki/Html-class#htmlparse_attributes) for more details.
 
 **return** _(string)_ <br>
 The generated HTML tag. If `$tag` is empty, the corresponding content will be rendered without any tag.
@@ -72,7 +70,7 @@ Html::img( string $src, array|string $attributes = [] )
 The `$src` parameter allow a url or `data:image`, however in this parameter you can add filters to allows use of shorthands, please refer to `pixel`, `not_available` or `placeholder` shorthand documentation for more information.
 
 **`$attributes`** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](https://github.com/jprieton/jpwp-toolkit/wiki/Html-class#htmlparse_attributes) for more details.
 
 **return** _(string)_ <br>
 The generated HTML tag
@@ -99,7 +97,7 @@ Html::ul( array $list, array|string $attributes = []);
 An array with elements to list in `ul` tag. Nested arrays are allowed.
 
 **`$attributes`** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the root `ul` tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the root `ul` tag. See [Html::parse_attributes()](https://github.com/jprieton/jpwp-toolkit/wiki/Html-class#htmlparse_attributes) for more details.
 
 #### Example (simple list)
 ```php
@@ -158,9 +156,9 @@ Html::ul( array $list, array|string $attributes = []);
 An array with elements to list in `ol` tag. Nested arrays are allowed.
 
 **`$attributes`** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the root `ul` tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the root `ul` tag. See [Html::parse_attributes()](https://github.com/jprieton/jpwp-toolkit/wiki/Html-class#htmlparse_attributes) for more details.
 
-#### <br>
+<br>
 
 ## Html::open()
 Generates an open HTML tag.
@@ -171,7 +169,7 @@ Html::open( string $tag, array|string $attributes = [] );
 **`$tag`** _(string) (Required)_ <br>The HTML tag, if `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash. See the [`HTML::tag()`](#htmltag) for more details.
 
 **`$attributes`** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](https://github.com/jprieton/jpwp-toolkit/wiki/Html-class#htmlparse_attributes) for more details.
 
 **return** _(string)_ <br>
 The generated open HTML tag.
@@ -220,19 +218,17 @@ Builds a mailto link with converted email addresses characters to HTML entities 
 Html::mailto( string $email, string $content = '', array|string $attributes = []);
 ```
 
-### Parameters
-
 **`$email`** _(string) (Required)_ <br>The email address.
 
 **`$content`** _(string) (Optional)_ <br>Arbitrary content to put inside the tag, if is empty shows the encoded `$email` value. If `$content` is an email it's also encoded. 
 
 **`$attributes`** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](https://github.com/jprieton/jpwp-toolkit/wiki/Html-class#htmlparse_attributes) for more details.
 
 **return** _(string)_ <br>
 The generated open HTML tag.
 
-### Example (basic example)
+#### Example (basic example)
 
 ```php
 echo Html::mailto('mail@domain.com', 'Write to me');
@@ -244,7 +240,7 @@ The code above will generate the following HTML:
 <a href="[encoded email]">Write to me</a>
 ```
 
-### Example (content)
+#### Example (content)
 
 ```php
 echo Html::mailto('mail@domain.com', 'mail@domain.com');
@@ -279,7 +275,7 @@ The HTML tag attributes in terms of name-value pairs. These will be rendered as 
 **return** _(string)_ <br>
 The generated attributes for HTML tag
 
-### Example
+#### Example
 
 ```php
 $attributes = [
@@ -329,7 +325,7 @@ The code above will generate the following string:
 
 Note that, in this example, the `readonly` attribute is not rendered but the `disabled` and `required` does as boolean attribute.
 
-### Know issues
+#### Know issues
 
 Some issues may occur when uses a query string instead an array as `$attributes`, see the next example passing the same `$attributes` of the previous example as query string:
 
@@ -365,7 +361,7 @@ The HTML tag, this parameter allows some shorthands, similar to basic CSS select
 **`$attributes`** _(array) (Required)_ <br>
 Associative array of attributes with name-value pairs.
 
-### Example
+#### Example
 
 ```php
 echo Html::tag( 'h1#page-title.text-center', 'My page title' );
@@ -377,7 +373,7 @@ This will generate the following code
 <h1 id="page-title" class="text-center">My page title</h1>
 ```
 
-### Know issues
+#### Know issues
 
 Some issues may occur when `class` and/or `id` exists in the `$attributes` array:
 
@@ -417,7 +413,7 @@ Associative array of attributes with name-value pairs. These will be rendered as
 **return** _(string)_ <br>
 The generated HTML tag
 
-### Example
+#### Example
 
 ```php
 // Using tag() method
@@ -436,7 +432,7 @@ Both codes above will generate the following HTML:
 
 ## See Also
 
-* [Form](https://github.com/jprieton/jpwp-toolkit/wiki/Form-class)
+* [Form Class](https://github.com/jprieton/jpwp-toolkit/wiki/Form-class)
 
 <br>
 
