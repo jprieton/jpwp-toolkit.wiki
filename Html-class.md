@@ -1,14 +1,16 @@
+> 
+>
 > **Important:** This documentation is still under construction, methods and/or properties may be missing  or not fully documented
 
-
+<br>
 
 The `Html` class is a helper that provides a set of static methods for generating commonly used HTML tags
 
-Nearly all of the methods in this class allow setting additional attributes for the HTML tags they generate. You can specify, for example, `class`, `style` or `id` for an HTML element using the `$attributes` parameter. See the documentation of the [`tag()`](#tag) method for more details.
+Nearly all of the methods in this class allow setting additional attributes for the HTML tags they generate. You can specify, for example, `class`, `style` or `id` for an HTML element using the `$attributes` parameter. See the [`HTML::tag()`](#htmltag) for more details.
 
 > **Note**: If your markup is nearly static, it's better to use HTML directly. There's no need to wrap absolutely everything in Html helper calls.
 
-
+<br>
 
 ## Generating tags
 
@@ -31,22 +33,22 @@ The code above will generate the following HTML:
 
 ## Html::tag()
 
- Generates a complete HTML tag. This method can be used for generate any tag, the following methods are shorthand of this.
+Generates a complete HTML tag. Can be used for generate any tag, the following methods are partially a shorthand of this method.
 
 ```php
 Html::tag( string $tag, string $content = '', array|string $attributes = [] )
 ```
-**$tag** _(string) (Required)_ <br>
-The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is empty, the corresponding content will be rendered without any tag.
+**`$tag`** _(string) (Required)_ <br>
+The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. See [Html::parse_shorthand()](#htmlparse_shorthand) for more details.
 
-**$content** _(string) (Optional)_ <br>
+**`$content`** _(string) (Optional)_ <br>
 The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
 
-**$attrbutes** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+**`$attributes`** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
 
 **return** _(string)_ <br>
-The generated HTML tag
+The generated HTML tag. If `$tag` is empty, the corresponding content will be rendered without any tag.
 
 #### Example
 ```php
@@ -58,7 +60,7 @@ The code above will generate the following HTML:
 <p class="text-justify">Lorem ipsum dolor sit amet</p>
 ```
 
-
+<br>
 
 ## Html::img()
 Generates an img tag. Note that it is not the intention of this method to replace WordPress functions such as `get_post_thumbnail()` or `wp_get_attachment_image()`.
@@ -66,11 +68,11 @@ Generates an img tag. Note that it is not the intention of this method to replac
 ```php
 Html::img( string $src, array|string $attributes = [] )
 ```
-**$src** _(string) (Required)_ <br>
+**`$src`** _(string) (Required)_ <br>
 The `$src` parameter allow a url or `data:image`, however in this parameter you can add filters to allows use of shorthands, please refer to `pixel`, `not_available` or `placeholder` shorthand documentation for more information.
 
-**$attrbutes** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+**`$attributes`** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
 
 **return** _(string)_ <br>
 The generated HTML tag
@@ -93,13 +95,13 @@ Generates an unordered list.
 ```php
 Html::ul( array $list, array|string $attributes = []);
 ```
-**$list** _(array) (Required)_ <br>
-An array with elements to list in ul tag. Nested arrays are allowed.
+**`$list`** _(array) (Required)_ <br>
+An array with elements to list in `ul` tag. Nested arrays are allowed.
 
-**$attrbutes** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+**`$attributes`** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the root `ul` tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
 
-#### Example
+#### Example (simple list)
 ```php
 $simple_list = [ 'red', 'blue', 'green', 'yellow' ];
 echo Html::ul( $simple_list );
@@ -114,7 +116,7 @@ The code above will generate a simple list:
    <li>yellow</li>
 </ul>
 ```
-#### Example
+#### Example (nested list)
 ```php
 $nested_list = [
     'colors'  => [ 'red', 'blue', 'green', 'yellow' ],
@@ -148,17 +150,17 @@ The code above will generate a nested list:
 <br>
 
 ## Html::ol()
-Generates an ordered list. See [Html::ul()]() for more details.
+Generates an ordered list. See [Html::ul()](#htmlul) for more details.
 ```php
 Html::ul( array $list, array|string $attributes = []);
 ```
-**$list** _(array) (Required)_ <br>
-An array with elements to list in ul tag. Nested arrays are allowed.
+**`$list`** _(array) (Required)_ <br>
+An array with elements to list in `ol` tag. Nested arrays are allowed.
 
-**$attrbutes** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+**`$attributes`** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the root `ul` tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
 
-<br>
+#### <br>
 
 ## Html::open()
 Generates an open HTML tag.
@@ -166,11 +168,10 @@ Generates an open HTML tag.
 ```php
 Html::open( string $tag, array|string $attributes = [] );
 ```
-**$tag** _(string)_ <br>
-Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
+**`$tag`** _(string) (Required)_ <br>The HTML tag, if `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash. See the [`HTML::tag()`](#htmltag) for more details.
 
-**$attrbutes** _(array|string) (Optional)_ <br>
-Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#parse_attributes) for more details.
+**`$attributes`** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
 
 **return** _(string)_ <br>
 The generated open HTML tag.
@@ -193,11 +194,11 @@ Generates a close HTML tag.
 ```php
 Html::close( string $tag );
 ```
-**$tag** _(string)_ <br>
-Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
+**`$tag`**  _(string) (Required)_ <br>
+The HTML tag. 
 
 **return** _(string)_ <br>
-The generated close HTML tag.
+The generated close HTML tag. if `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) returns an empty string.
 
 #### Example
 ```php
@@ -211,111 +212,75 @@ The code above will generate the following HTML:
 
 <br>
 
+## Html::mailto()
+
+Builds a mailto link with converted email addresses characters to HTML entities to block spam bots. This function uses the WordPress' function [`antispambot()`](https://developer.wordpress.org/reference/functions/antispambot/).
+
+```php
+Html::mailto( string $email, string $content = '', array|string $attributes = []);
+```
+
+### Parameters
+
+**`$email`** _(string) (Required)_ <br>The email address.
+
+**`$content`** _(string) (Optional)_ <br>Arbitrary content to put inside the tag, if is empty shows the encoded `$email` value. If `$content` is an email it's also encoded. 
+
+**`$attributes`** _(array|string) (Optional)_ <br>
+Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag. See [Html::parse_attributes()](#htmlparse_attributes) for more details.
+
+**return** _(string)_ <br>
+The generated open HTML tag.
+
+### Example (basic example)
+
+```php
+echo Html::mailto('mail@domain.com', 'Write to me');
+```
+
+The code above will generate the following HTML:
+
+```html
+<a href="[encoded email]">Write to me</a>
+```
+
+### Example (content)
+
+```php
+echo Html::mailto('mail@domain.com', 'mail@domain.com');
+echo Html::mailto('mail@domain.com', 'Write to mail@domain.com');
+```
+
+The code above will generate the following HTML:
+
+```html
+<!-- The first one encode $email and $content -->
+<a href="[encoded email]">[encoded email]</a>
+
+<!-- The second one encode only $email -->
+<a href="[encoded email]">Write to mail@domain.com</a>
+```
+
 <br>
 
+## Html::parse_attributes()
 
+Parse the query string or associative array to convert to HTML attributes
 
----
----
----
-
-
- * [`Html::mailto()`]()
- * [`Html::{overload}()`]()
- * [`Html::parse_attributes()`]()
- * [`Html::parse_shorthand()`]()
-
-
-
-
-
-### Examples
-```php
-// Usage of $tag parameter
-echo Html::tag('div');
-    // Outputs <div></div>
-
-echo Html::tag('span.class-name');
-    // Outputs <span class="class-name"></span>
-
-echo Html::tag('p.class-name.other-class');
-    // Outputs <p class="class-name other-class"></p>
-
-echo Html::tag('foo#id');
-    // Outputs <foo id="id"></foo>
-
-echo Html::tag('bar#id.class-name');
-    // Outputs <bar id="id" class="class-name"></bar>
-
-// Usage of $content parameter
-echo Html::tag('div', 'My content');
-    // Outputs <div>My content</div>
-
-// Usage of $attibutes parameters
-echo Html::tag('div', 'My content', 'id=id&class=class-name&data-attr=custom-attr');
-echo Html::tag('div', 'My content', ['id' => 'id', 'class' => 'class-name', 'data-attr' => 'custom-attr']);
-    // Both outputs <div id="id" class="class-name" data-attr="custom-attr">My content</div>
-
-// Self closing tags
-echo Html::tag('br');
-    // Outputs <br />
-
-echo Html::tag('meta', '', 'charset=utf-8');
-    // Outputs <meta charset="utf-8" />
-
-// Note that $content parameter is ignored
-echo Html::tag('link', 'Any content', [ 'rel' => 'icon', 'href' => 'favicon.ico']);
-    // Outputs <link rel="icon" href="favicon.ico" />
-```
-
-
-## Mailto
-Builds a mailto link with converted email addresses characters to HTML entities to block spam bots. This function uses the WordPress' function `antispambot()`.
+> **Note:** This method is still in beta, the behavior of this method may be change in the future for make this method more consistent when an array or a query string is passed as `$attributes`. Please read the know issues of this method for more details.
 
 ```php
-Html::mailto($email, $content = '', $attributes = []);
-```
-### Parameters
-**$email** _(string)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;The email address.
-
-**$content** _(string)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;Arbitrary content to put inside the tag, if is empty shows the $email value.
-
-**$attrbutes** _(string|array)_ <br>
-&nbsp;&nbsp;&nbsp;&nbsp;Parse the HTML attributes to put in label, you can use query string or associative array.
-
-### Examples
-```php
-echo Html::mailto('mail@domain.com', 'My Email');
-    // Outputs <a href="[ofuscated email]">My Email</a>
-
-echo Html::mailto('mail@domain.com');
-    // Outputs <a href="[ofuscated email]">[ofuscated email]</a>
-
-// Note that when $content is an email is ofuscated but if is an
-// string that contains more than an email is passed without ofuscate
-
-echo Html::mailto('mail@domain.com', 'mail@domain.com');
-    // Outputs <a href="[ofuscated email]">[ofuscated email]</a>
-
-echo Html::mailto('mail@domain.com', 'Write to mail@domain.com');
-    // Outputs <a href="[ofuscated email]">Write to mail@domain.com</a>
+Html::parse_attributes( array|string $attributes = [] );
 ```
 
-## parse_attributes()
-Parse the query string or associative array to convert to html attributes
-
-```php
-Html::parse_attributes( string|array $attributes = [] );
-```
-**$attrbutes** _(string|array)_ <br>
-The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/).
+**`$attributes`** _(array|string)_ <br>
+The HTML tag attributes in terms of name-value pairs. These will be rendered as the attributes of the resulting tag, you can use query string or associative array. This will be parsed using [wp_parse_args()](https://developer.wordpress.org/reference/functions/wp_parse_args/) and the values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/).
 
 **return** _(string)_ <br>
 The generated attributes for HTML tag
 
-#### Example
+### Example
+
 ```php
 $attributes = [
     // defined, will be generated as pair key/value
@@ -334,11 +299,13 @@ $attributes = [
 
 echo Html::parse_attributes( $attributes );
 ```
+
 The code above will generate the following string:
 
 ```html
 attribute_defined="value" attribute_empty="" attribute_null attribute_true only_value
 ```
+
 Note that the attribute with value `false` is omitted, when the value is `true`, `null` or don't have a name, then is rendered as [boolean attribute](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes). A practical example for this behavior like the following:
 
 ```php
@@ -353,50 +320,127 @@ $attributes = [
 
 echo Html::tag( 'input', '', $attributes );
 ```
+
 The code above will generate the following string:
 
 ```html
 <input class="form-control" type="text" value="" disabled required />
 ```
+
 Note that, in this example, the `readonly` attribute is not rendered but the `disabled` and `required` does as boolean attribute.
 
+### Know issues
 
-### Overloading methods
-Allows to you use a tag name as method aliases of `HTML::tag()`
+Some issues may occur when uses a query string instead an array as `$attributes`, see the next example passing the same `$attributes` of the previous example as query string:
+
 ```php
-Html::{$tag}(string|null $content = '', string|array $attributes = []);
+$attributes = 'class=form-control&type=text&readonly=false&value=&disabled=null&required';
+
+echo Html::tag( 'input', '', $attributes );
 ```
 
-**$tag** _(string)_ <br>
-Required. The HTML tag, this parameter allows some shorthands, similar to basic css selectors sintaxis. If `$tag` is a [void element](http://w3c.github.io/html/syntax.html#void-elements) will be generated with the trailing slash.
+This will generate the following code
 
-**$content** _(string)_ <br>
+```html
+<input class="form-control" type="text" readonly="false" value="" disabled="null" required="" />
+```
+
+Note that all attributes are rendered, this is because `$attributes` is a query string that is parsed using [wp_parse_args()](https://developer.wordpress.org/reference/functions/wp_parse_args/) and all values are interpreted as string, even empty ones. 
+
+<br>
+
+## Html::parse_shorthand()
+
+Parse a shorthand for a HTML tag, this allow to the [`Html::tag()`](#htmltag) method to use shorthands similar to the CSS selectors to define a tag with attributes, the attributes allowed are `class` and `id`.
+
+> **Note:** This method is still in beta, the behavior of visibility of this method may be change in the future for allow override or concatenate when an attribute exists in the `$attributes` argument. Please read the know issues of this method for more details.
+
+```php
+Html::parse_shorthand(string &$tag, array &$attributes)
+```
+
+**`$tag`** _(string) (Required)_ <br>
+The HTML tag, this parameter allows some shorthands, similar to basic CSS selectors syntax.
+
+**`$attributes`** _(array) (Required)_ <br>
+Associative array of attributes with name-value pairs.
+
+### Example
+
+```php
+echo Html::tag( 'h1#page-title.text-center', 'My page title' );
+```
+
+This will generate the following code
+
+```html
+<h1 id="page-title" class="text-center">My page title</h1>
+```
+
+### Know issues
+
+Some issues may occur when `class` and/or `id` exists in the `$attributes` array:
+
+```php
+$attributes = [
+    'id'    => 'page-subtitle',
+    'class' => 'text-center'
+];
+echo Html::tag( 'h1#page-title.text-center', 'My page title', $attributes );
+```
+
+This will generate the following code
+
+```html
+<h1 id="page-subtitle" class="text-center">My page title</h1>
+```
+
+Note that id and class are defined in the $attributes argument, then these attributes aren't updated, the behavior of this method may be change in the future.
+
+<br>
+
+
+## Overloading methods
+
+Allows to you use a tag name as method aliases of `HTML::tag()`
+
+```php
+Html::{tag}( string $content = '', array|string $attributes = []);
+```
+
+**`$content`** _(string)_ <br>
 The content to be enclosed between the start and end tags. This parameter is ignored when is a [void element](http://w3c.github.io/html/syntax.html#void-elements).
 
-**$attrbutes** _(string|array)_ <br>
+**`$attributes`** _(string|array)_ <br>
 Associative array of attributes with name-value pairs. These will be rendered as HTML attributes of the resulting tag, you can also use a query string. The values will be escaped using the [esc_attr()](https://developer.wordpress.org/reference/functions/esc_attr/). See the documentation of the [parse_attributes()](#parse_attributes) method for more details.
 
 **return** _(string)_ <br>
 The generated HTML tag
 
-##### Example
+### Example
+
 ```php
 // Using tag() method
 echo Html::tag( 'p', 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
-// Using magic method
+// Using overloaded method
 echo Html::p( 'Lorem ipsum dolor sit amet', ['class' => 'text-justify'] );
 ```
+
 Both codes above will generate the following HTML:
 
 ```html
 <p class="text-justify">Lorem ipsum dolor sit amet</p>
 ```
 
+<br>
+
 ## See Also
 
 * [Form](https://github.com/jprieton/jpwp-toolkit/wiki/Form-class)
 
-## Changelog
+<br>
+
+## Change log
 Version | Description
 --------| -------------
 0.1.0   | Introduced
